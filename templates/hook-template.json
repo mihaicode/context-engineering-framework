@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "name": "[Descriptive Hook Name]",
+  "description": "[Detailed description of what this hook monitors and what actions it triggers to maintain project consistency]",
+  "version": "1",
+  "when": {
+    "type": "[fileEdited|fileCreated|fileDeleted|gitCommit|scheduleTime]",
+    "patterns": [
+      "[file-pattern-1]",
+      "[file-pattern-2]"
+    ],
+    "conditions": [
+      "[additional-condition-if-needed]"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "[Detailed prompt for AI agent describing what to analyze and what actions to take. Include specific instructions about what files to check, what consistency rules to enforce, and what updates to make.]"
+  },
+  "metadata": {
+    "category": "[maintenance|validation|documentation|dependencies]",
+    "priority": "[high|medium|low]",
+    "affects": [
+      "[document-or-system-affected-1]",
+      "[document-or-system-affected-2]"
+    ]
+  }
+} 
