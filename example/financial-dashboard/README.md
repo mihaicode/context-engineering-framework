@@ -1,6 +1,6 @@
 # Financial Dashboard - Specification & Implementation Guide
 
-> **📋 Document Interconnectedness Notice**: This README provides an overview of the interconnected specification system. All documents in `/specs/` and `/steering/` are designed to work together and should be reviewed collectively when making changes.
+> **📋 Document Interconnectedness Notice**: This document is part of an interconnected specification system. All documents in `/specs/` and `/steering/` are designed to work together and should be reviewed collectively when making changes.
 
 ## Project Overview
 

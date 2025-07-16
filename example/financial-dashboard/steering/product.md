@@ -1,6 +1,6 @@
 # Product Overview
 
-> **📋 Document Interconnectedness Notice**: This document provides product direction that influences `../specs/requirements.md`, `../specs/design.md`, and `../specs/tasks.md`. Changes to product strategy should trigger review of all specification documents.
+> **📋 Document Interconnectedness Notice**: This document is part of an interconnected specification system. Changes to product strategy may impact `../specs/requirements.md`, `../specs/design.md`, and `../specs/tasks.md`. Always review and update related documents when modifying product direction.
 
 This is a comprehensive financial dashboard application built with Next.js 15, designed to provide users with powerful tools for personal financial management. The application prioritizes rapid development and demonstration capabilities while maintaining a clear path for future production-grade enhancements.
 

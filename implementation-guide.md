@@ -137,7 +137,16 @@ Check that your documents are interconnected:
    - Frontend: Balance rapid development with user experience
    - Deployment: Consider hosting and scaling requirements
 
-2. **Component Architecture**
+2. **Data Flow Architecture** ⭐ **Critical**
+   - **Visual Data Flow Diagram**: Create Mermaid diagrams showing how data moves through your system
+   - **Request-Response Cycles**: Document complete user interaction workflows
+   - **External Service Integration**: Show API connections and data exchange patterns
+   - **Processing Pipelines**: Illustrate data transformation and business logic layers
+   - **Error Flow Handling**: Diagram error propagation and recovery mechanisms
+   
+   Use the `templates/data-flow-diagram-template.md` to ensure comprehensive coverage.
+
+3. **Component Architecture**
 
    ```typescript
    // Define clear interfaces for major components
@@ -148,13 +157,21 @@ Check that your documents are interconnected:
    }
    ```
 
-3. **Data Model Design**
+4. **Data Model Design**
    - Core entities that represent business domain
    - Relationships between entities
    - Current vs future data model considerations
    - Security and audit requirements
 
-4. **Error Handling Strategy**
+5. **Testing Strategy Integration** ⭐ **Critical**
+   - **Test-Driven Development**: Plan testing from the start, not as an afterthought
+   - **Testing Framework Selection**: Choose unit, integration, and E2E testing tools
+   - **Quality Gates**: Define coverage thresholds and quality metrics
+   - **Continuous Integration**: Plan automated testing in CI/CD pipeline
+   
+   Use the `templates/testing-strategy-template.md` for comprehensive planning.
+
+6. **Error Handling Strategy**
    - Current phase: Development-appropriate error handling
    - Future phase: Production-grade error handling and recovery
    - Integration failures and fallback strategies
@@ -163,10 +180,14 @@ Check that your documents are interconnected:
 **Design Validation**:
 
 - Architecture supports all requirements
+- **Data flow diagrams are complete and accurate** ⭐
+- **Testing strategy is integrated throughout development phases** ⭐
 - Technology choices are justified and appropriate
 - Interfaces are clear and complete
 - Security approach matches current phase needs
 - Performance considerations are addressed
+- Visual diagrams help developers understand system architecture
+- Quality gates and testing thresholds are clearly defined
 
 #### 2.2 Implementation Planning
 
@@ -175,12 +196,12 @@ Check that your documents are interconnected:
 **Task Planning Process**:
 
 1. **Phase Organization**
-   - Foundation: Core setup and basic functionality
-   - Features: Primary user-facing capabilities
+   - Foundation: Core setup, basic functionality, **and testing infrastructure** ⭐
+   - Features: Primary user-facing capabilities **with integrated testing** ⭐
    - Polish: Performance, security, and user experience
-   - Launch: Testing, documentation, and deployment
+   - Launch: Final testing validation, documentation, and deployment
 
-2. **Task Structure**
+2. **Task Structure with Integrated Testing** ⭐
 
    ```markdown
    - [ ] [Specific, actionable task description]
@@ -188,7 +209,17 @@ Check that your documents are interconnected:
      - **Verification**: [Specific way to verify completion]
      - **Commit Point**: [What to commit when complete]
      - **Human Checkpoint**: ✋ [What needs human review]
+
+   - [ ] Test [Feature/Component] functionality
+     - [ ] Write unit tests for business logic
+     - [ ] Create integration tests for API endpoints
+     - [ ] Implement E2E tests for user workflows
+     - **Verification**: Test coverage meets quality gates (>90% for critical paths)
+     - **Commit Point**: Feature testing complete
+     - **Human Checkpoint**: ✋ Review test coverage and quality
    ```
+
+   **Key Principle**: Every development task should be immediately followed by its corresponding testing task.
 
 3. **Human Checkpoints**
    - Technical architecture decisions

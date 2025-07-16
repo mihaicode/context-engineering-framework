@@ -10,6 +10,102 @@ The Financial Dashboard is designed as a comprehensive, demo-focused web applica
 
 ## Architecture
 
+### Data Flow Architecture
+
+The Financial Dashboard follows a clear data flow pattern from user interactions through API routes to data processing and storage. Understanding this flow is crucial for developers working on any part of the system.
+
+```mermaid
+graph TD
+    A[User Browser] --> B[Next.js App Router]
+    B --> C[Authentication Middleware]
+    C --> D{Authenticated?}
+    D -->|No| E[Login Page]
+    D -->|Yes| F[Dashboard Layout]
+    
+    F --> G[Dashboard Widgets]
+    F --> H[Transaction Management]
+    F --> I[Portfolio View]
+    F --> J[Reports & Analytics]
+    F --> K[Budget Management]
+    F --> L[Settings]
+    
+    G --> M[API Route: /api/dashboard]
+    H --> N[API Route: /api/transactions]
+    I --> O[API Route: /api/portfolio]
+    J --> P[API Route: /api/reports]
+    K --> Q[API Route: /api/budgets]
+    L --> R[API Route: /api/settings]
+    
+    M --> S[PostgreSQL Database]
+    N --> S
+    O --> S
+    P --> S
+    Q --> S
+    R --> S
+    
+    O --> T[Market Data API]
+    P --> T
+    
+    N --> U[Bank Integration API]
+    
+    S --> V[Transaction Data]
+    S --> W[Account Data]
+    S --> X[Investment Data]
+    S --> Y[Budget Data]
+    S --> Z[User Settings]
+    
+    T --> AA[Real-time Stock Prices]
+    T --> AB[Market Indices]
+    
+    U --> AC[Bank Account Balances]
+    U --> AD[Transaction History]
+    
+    subgraph "Data Processing Layer"
+        AE[Portfolio Calculator]
+        AF[Budget Analyzer]
+        AG[Report Generator]
+        AH[Risk Assessor]
+    end
+    
+    V --> AE
+    W --> AE
+    X --> AE
+    Y --> AF
+    AA --> AE
+    AB --> AH
+    
+    AE --> AI[Portfolio Metrics]
+    AF --> AJ[Budget Status]
+    AG --> AK[Financial Reports]
+    AH --> AL[Risk Metrics]
+    
+    AI --> I
+    AJ --> K
+    AK --> J
+    AL --> G
+```
+
+#### Data Flow Explanation
+
+1. **User Request Flow**: User interactions in the browser are routed through Next.js App Router and authenticated via middleware before reaching specific dashboard sections.
+
+2. **API Layer**: Each dashboard section corresponds to dedicated API routes that handle business logic and data operations.
+
+3. **Data Sources**: The system integrates three primary data sources:
+   - **PostgreSQL Database**: Core application data (transactions, accounts, investments, budgets, settings)
+   - **Market Data API**: Real-time financial market information
+   - **Bank Integration API**: External bank account data and transaction history
+
+4. **Data Processing**: A dedicated processing layer transforms raw data into actionable insights:
+   - Portfolio Calculator: Combines investment data with market prices for portfolio valuation
+   - Budget Analyzer: Processes transactions against budget categories
+   - Report Generator: Aggregates data for comprehensive financial reports
+   - Risk Assessor: Analyzes market data for investment risk metrics
+
+5. **Response Flow**: Processed data flows back through the API routes to update the dashboard widgets and user interface components.
+
+This architecture ensures clean separation of concerns, scalable data processing, and maintainable code structure.
+
 ### Application Structure
 
 ```bash
@@ -75,14 +171,16 @@ financial-dashboard/
 
 ### Authentication System (Demo Implementation)
 
-**Purpose**: Simple authentication for demo and development purposes
+**Purpose**: Simple authentication for demo purposes (matching requirements.md R1 specification)
 
 **Key Components**:
 
-- Basic login form with demo credentials
-- Simple session management using cookies/localStorage
-- Route protection middleware
-- Logout functionality
+- Basic login form with hardcoded test credentials (username: `demo`, password: `demo123`)
+- Simple session management using cookies/localStorage  
+- Route protection middleware for dashboard access
+- Basic logout functionality that clears session
+
+**Design Note**: This implementation deliberately maintains minimal complexity to match requirements.md specification of "hardcoded test credentials" for rapid prototyping.
 
 **Interface**:
 
@@ -90,17 +188,15 @@ financial-dashboard/
 interface DemoUser {
   id: string;
   username: string;
-  name: string;
   role: 'demo';
 }
 
 interface DemoSession {
   user: DemoUser;
   isAuthenticated: boolean;
-  loginTime: Date;
 }
 
-// Demo credentials
+// Demo credentials (exactly matching requirements.md R1)
 const DEMO_CREDENTIALS = {
   username: 'demo',
   password: 'demo123'
@@ -302,14 +398,11 @@ interface BudgetCategory {
 ### Core Financial Entities
 
 ```typescript
-// User and Account Management (Demo Implementation)
+// User and Account Management (Demo Implementation - simplified per requirements.md)
 interface DemoUser {
   id: string;
   username: string;
-  name: string;
   role: 'demo';
-  preferences: UserPreferences;
-  sessionStart: Date;
 }
 
 // Future Production User Model (deferred)
@@ -438,61 +531,126 @@ interface AuditLog {
 
 ## Testing Strategy
 
+### Testing Framework and Tools
+
+**Primary Testing Stack:**
+
+- **Unit Testing**: Jest with React Testing Library for component and logic testing
+- **Integration Testing**: Jest with Supertest for API endpoint testing
+- **End-to-End Testing**: Playwright for full user journey testing
+- **Visual Testing**: Playwright with screenshot comparison for UI regression testing
+- **Performance Testing**: Lighthouse CI for performance metrics and Core Web Vitals
+- **Security Testing**: OWASP ZAP integration and custom security test suites
+
+**Test Structure:**
+
+```bash
+tests/
+├── unit/                    # Unit tests for individual components and utilities
+│   ├── components/         # React component tests
+│   ├── lib/               # Utility function tests
+│   ├── hooks/             # Custom hook tests
+│   └── api/               # API route handler tests
+├── integration/            # Integration tests for API endpoints and data flow
+│   ├── auth/              # Authentication flow tests
+│   ├── transactions/      # Transaction CRUD tests
+│   ├── portfolio/         # Portfolio calculation tests
+│   └── reports/           # Report generation tests
+├── e2e/                   # End-to-end tests for complete user workflows
+│   ├── auth-flow.spec.ts  # Login/logout scenarios
+│   ├── dashboard.spec.ts  # Dashboard interaction tests
+│   └── transactions.spec.ts # Transaction management tests
+├── performance/           # Performance and load testing
+│   ├── lighthouse/        # Lighthouse CI configuration
+│   └── load-tests/        # Load testing scenarios
+└── security/              # Security-specific tests
+    ├── auth-security.spec.ts
+    └── data-protection.spec.ts
+```
+
 ### Security Testing
 
 1. **Authentication Testing**
-   - Password strength validation
-   - Multi-factor authentication flows
-   - Session management and timeout
-   - SQL injection and XSS prevention
+   - **Tools**: Jest + Supertest for API testing, Playwright for E2E flows
+   - **Coverage**: Password strength validation, session management, route protection
+   - **Automation**: CI/CD pipeline integration with security test gates
+   - **Metrics**: 100% coverage of authentication endpoints and middleware
 
 2. **Data Protection Testing**
-   - Encryption/decryption functionality
-   - Access control verification
-   - Audit trail completeness
-   - Backup and recovery procedures
+   - **Tools**: Custom encryption test suite, database migration testing
+   - **Coverage**: Data encryption at rest, secure data transmission, access control
+   - **Automation**: Automated vulnerability scanning with OWASP ZAP
+   - **Metrics**: Zero security vulnerabilities in CI/CD pipeline
 
 ### Financial Logic Testing
 
-1. **Calculation Accuracy**
-   - Portfolio valuation algorithms
-   - Budget variance calculations
-   - Tax calculation accuracy
-   - Currency conversion precision
+1. **Calculation Accuracy Testing**
+   - **Tools**: Jest with precision decimal libraries for financial calculations
+   - **Coverage**: Portfolio valuation, budget variance, currency conversion, tax calculations
+   - **Test Data**: Comprehensive test scenarios with edge cases and boundary conditions
+   - **Validation**: Cross-verification with known financial calculation standards
+   - **Metrics**: 100% test coverage for all financial calculation functions
 
 2. **Data Integrity Testing**
-   - Transaction balance reconciliation
-   - Investment cost basis tracking
-   - Report data consistency
-   - Import/export data accuracy
+   - **Tools**: Database integration tests with test transactions
+   - **Coverage**: Transaction reconciliation, investment tracking, report consistency
+   - **Automation**: Automated data validation checks in CI/CD pipeline
+   - **Metrics**: Zero data inconsistencies in automated test runs
 
 ### Performance Testing
 
 1. **Load Testing**
-   - Concurrent user handling
-   - Large dataset processing
-   - Real-time data update performance
-   - Report generation under load
+   - **Tools**: Artillery for API load testing, Lighthouse CI for frontend performance
+   - **Coverage**: Concurrent user scenarios, large dataset handling, real-time updates
+   - **Thresholds**: <2s page load time, >90 Lighthouse performance score
+   - **Automation**: Performance regression tests in CI/CD pipeline
 
 2. **Integration Testing**
-   - Bank API integration reliability
-   - Market data feed stability
-   - Third-party service failover
-   - Database transaction consistency
+   - **Tools**: Jest with mock services for third-party API testing
+   - **Coverage**: Bank API reliability, market data feeds, service failover scenarios
+   - **Automation**: Health check monitoring and automated failover testing
+   - **Metrics**: 99.9% uptime for critical integrations
 
 ### User Experience Testing
 
 1. **Accessibility Testing**
-   - Screen reader compatibility
-   - Keyboard navigation
-   - Color contrast compliance
-   - Mobile responsiveness
+   - **Tools**: Jest with @testing-library/jest-dom, axe-core for automated a11y testing
+   - **Coverage**: WCAG 2.1 AA compliance, screen reader compatibility, keyboard navigation
+   - **Automation**: Accessibility tests integrated into component test suites
+   - **Metrics**: Zero accessibility violations in automated testing
 
-2. **Usability Testing**
-   - Dashboard customization flows
-   - Transaction entry efficiency
-   - Report generation workflow
-   - Error message clarity
+2. **Cross-Browser and Device Testing**
+   - **Tools**: Playwright with multiple browser engines, BrowserStack integration
+   - **Coverage**: Desktop browsers (Chrome, Firefox, Safari, Edge), mobile devices (iOS, Android)
+   - **Automation**: Cross-browser test matrix in CI/CD pipeline
+   - **Metrics**: 100% feature compatibility across target browsers and devices
+
+### Test-Driven Development Integration
+
+**Development Workflow:**
+
+1. **Red**: Write failing tests for new features based on requirements
+2. **Green**: Implement minimal code to make tests pass
+3. **Refactor**: Improve code while maintaining test coverage
+4. **Verify**: Run comprehensive test suite including integration and E2E tests
+
+**Quality Gates:**
+
+- **Unit Test Coverage**: Minimum 90% coverage for business logic
+- **Integration Test Coverage**: 100% coverage for API endpoints
+- **E2E Test Coverage**: All critical user journeys covered
+- **Performance Thresholds**: All Lighthouse metrics >90
+- **Security Standards**: Zero high/medium vulnerabilities in scans
+
+**Continuous Integration:**
+
+- Automated test execution on every pull request
+- Performance regression detection and blocking
+- Security vulnerability scanning and reporting
+- Accessibility compliance verification
+- Cross-browser compatibility validation
+  - Report generation workflow
+  - Error message clarity
 
 ## Implementation Considerations
 
