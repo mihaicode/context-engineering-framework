@@ -143,7 +143,7 @@ Check that your documents are interconnected:
    - **External Service Integration**: Show API connections and data exchange patterns
    - **Processing Pipelines**: Illustrate data transformation and business logic layers
    - **Error Flow Handling**: Diagram error propagation and recovery mechanisms
-   
+
    Use the `templates/data-flow-diagram-template.md` to ensure comprehensive coverage.
 
 3. **Component Architecture**
@@ -168,7 +168,7 @@ Check that your documents are interconnected:
    - **Testing Framework Selection**: Choose unit, integration, and E2E testing tools
    - **Quality Gates**: Define coverage thresholds and quality metrics
    - **Continuous Integration**: Plan automated testing in CI/CD pipeline
-   
+
    Use the `templates/testing-strategy-template.md` for comprehensive planning.
 
 6. **Error Handling Strategy**
@@ -221,12 +221,30 @@ Check that your documents are interconnected:
 
    **Key Principle**: Every development task should be immediately followed by its corresponding testing task.
 
-3. **Human Checkpoints**
-   - Technical architecture decisions
-   - User experience and workflow validation
-   - Security approach verification
-   - Performance and quality assessment
-   - Integration testing and reliability
+3. **Human Checkpoints with Management** ⭐
+
+   Each human checkpoint should include:
+
+   ```markdown
+   **Human Checkpoint**: ✋ [Checkpoint Description]
+   - **Reviewer**: [Specific person or role]
+   - **SLA**: [Maximum review time, e.g., "2 business days"]
+   - **Criteria**: [Specific items to validate]
+   - **Escalation**: [What to do if SLA exceeded]
+   ```
+
+   **Common Checkpoint Types**:
+   - **Technical Architecture**: Senior developer or architect review (SLA: 3 days)
+   - **User Experience**: Product manager or UX review (SLA: 2 days)
+   - **Security Approach**: Security team review (SLA: 5 days)
+   - **Performance Assessment**: Technical lead review (SLA: 2 days)
+   - **Integration Testing**: QA lead or automation engineer (SLA: 1 day)
+
+   **Checkpoint SLA Management**:
+   - Set clear expectations for review timeframes
+   - Establish escalation paths for missed SLAs
+   - Use automated reminders for pending reviews
+   - Track checkpoint bottlenecks and address systemic issues
 
 4. **Risk Management**
    - High-risk areas requiring extra attention
@@ -355,32 +373,388 @@ For multi-developer teams:
 - Monthly: Stakeholders review strategic alignment
 - Quarterly: Complete documentation system audit
 
+#### 4.4 Agile and Iterative Development
+
+The context engineering framework adapts well to agile methodologies with these modifications:
+
+**Sprint-Level Documentation**:
+
+Instead of creating all documents upfront, create focused documentation for each sprint:
+
+```
+Sprint 1: User Authentication
+├── Sprint 1 Requirements (3-5 focused requirements)
+├── Sprint 1 Design (authentication-specific architecture)
+├── Sprint 1 Tasks (detailed authentication implementation)
+└── Updated README (new authentication section)
+```
+
+**Iterative Documentation Process**:
+
+1. **Sprint Planning**: Create minimal documentation for sprint scope
+   - **Requirements**: Only for features in current sprint
+   - **Design**: Only for components being built this sprint  
+   - **Tasks**: Detailed breakdown for sprint work
+   - **Product Strategy**: Update quarterly, not per sprint
+
+2. **Sprint Execution**: Maintain documentation alongside code
+   - Update task status daily
+   - Adjust requirements if scope changes during sprint
+   - Document design decisions as they're made
+
+3. **Sprint Review**: Consolidate and refine documentation
+   - Update cross-references between sprints
+   - Merge successful patterns into main design document
+   - Plan documentation needs for next sprint
+
+**Agile Documentation Patterns**:
+
+**Just-in-Time Requirements**:
+
+```markdown
+### R3.1 (Sprint 5): User Profile Management
+As a registered user, I want to update my profile information, so that my account reflects current details.
+
+**Sprint Context**: Building on authentication (R1.x) and user dashboard (R2.x)
+**Implementation Priority**: High (blocks social features in Sprint 6)
+```
+
+**Progressive Design Elaboration**:
+
+- Sprint 1: High-level architecture diagram
+- Sprint 2: Add database schema for implemented features
+- Sprint 3: Add API contract details for built endpoints
+- Sprint 4: Add frontend component architecture
+
+**Flexible Task Management**:
+
+```markdown
+## Sprint 3 Tasks
+
+### Authentication Integration (R3.1, R3.2)
+- [ ] T3.1: Connect login component to backend API
+- [ ] T3.2: Implement session management
+- **Human Checkpoint**: ✋ Security review of authentication flow
+  - **Reviewer**: Security lead
+  - **SLA**: 2 days (by Wednesday)
+  - **Criteria**: Token handling, session timeout, HTTPS enforcement
+
+### Carry-over from Sprint 2
+- [ ] T2.3: Fix password validation (blocked by Sprint 2 review)
+```
+
+**Documentation Debt Management**:
+
+Track documentation that needs updating in future sprints:
+
+```markdown
+## Documentation Debt (Sprint 4)
+- [ ] Update overall architecture diagram with new microservice
+- [ ] Consolidate user management requirements (R2.x series)  
+- [ ] Add deployment section to design.md
+- **Debt SLA**: Address before Sprint 6 (3 sprints max)
+```
+
+**Benefits of Agile Adaptation**:
+
+- Reduces upfront documentation overhead
+- Maintains context for AI agents throughout development
+- Enables rapid iteration while preserving project coherence
+- Balances agility with long-term project understanding
+- Allows teams to start with light framework and scale up organically
+
+## Scaling the Framework
+
+### Framework Size by Project Type
+
+The full context engineering framework provides maximum value for complex projects, but can be scaled based on project size and risk:
+
+#### Full Framework (Recommended for)
+
+- Enterprise applications with multiple stakeholders
+- Projects with >3 month timeline
+- Teams with >3 developers
+- High business risk or regulatory requirements
+- Multi-repository or microservice architectures
+
+#### Light Framework (For smaller projects)
+
+- Bug fixes and maintenance tasks
+- Single-feature additions
+- Proof-of-concepts and prototypes
+- Projects with <2 week timeline
+- Solo developer projects
+
+#### Framework Scaling Guide
+
+**Minimal (Quick fixes, <1 week)**:
+
+- **Required**: Update tasks.md with specific task and verification criteria
+- **Optional**: Brief requirement note in existing requirements.md
+- **Skip**: New product strategy, design documentation
+
+**Light (Small features, 1-4 weeks)**:
+
+- **Required**:
+  - Update tasks.md with detailed tasks and human checkpoints
+  - Add 1-3 requirements to requirements.md with acceptance criteria
+  - Update README.md overview if functionality changes
+- **Optional**: Design notes for complex features
+- **Skip**: Full product strategy revision
+
+**Standard (Medium projects, 1-3 months)**:
+
+- **Required**: All documents with interconnected references
+- **Focus**: Detailed requirements and design documentation
+- **Emphasis**: Regular document maintenance and cross-reference validation
+
+**Enterprise (Large projects, >3 months)**:
+
+- **Required**: Full framework with enhanced governance
+- **Additional**:
+  - Formal document approval processes
+  - Cross-team coordination protocols
+  - Advanced automation and validation hooks
+  - Regular stakeholder review cycles
+
+### Decision Matrix
+
+Use this matrix to determine appropriate framework level:
+
+| Project Characteristics | Minimal | Light | Standard | Enterprise |
+|------------------------|---------|--------|----------|------------|
+| Timeline | <1 week | 1-4 weeks | 1-3 months | >3 months |
+| Team Size | 1 | 1-2 | 2-5 | >5 |
+| Stakeholders | 1 | 2-3 | 3-8 | >8 |
+| Business Risk | Low | Low-Medium | Medium-High | High |
+| Technical Complexity | Simple | Medium | Complex | Very Complex |
+| Regulatory Requirements | None | Minimal | Some | Extensive |
+
+**Rule of Thumb**: When in doubt, start one level higher than your initial assessment. It's easier to scale down than to recover from insufficient documentation.
+
 ## Automation and Tooling
 
 ### Hook Configuration
 
-Set up automation hooks to maintain document consistency:
+Set up automation hooks to maintain document consistency and reduce maintenance overhead:
 
-1. **Requirements Change Hook**: Monitor requirements.md for changes and trigger review of affected documents
-2. **Task Progress Hook**: Update project status based on task completion
-3. **Dependency Hook**: Track package.json changes and maintain dependency documentation
-4. **Cross-Reference Hook**: Validate that all document references remain valid
+#### 1. Pre-Commit Hooks
+
+**Requirements Validation Hook** (`hooks/validate-requirements.js`):
+
+```javascript
+// Validates that commit messages reference valid requirement IDs
+const fs = require('fs');
+const commitMsg = fs.readFileSync(process.argv[2], 'utf8');
+const requirementsContent = fs.readFileSync('specs/requirements.md', 'utf8');
+
+// Extract requirement IDs from commit message
+const commitReqIds = commitMsg.match(/R\d+/g) || [];
+// Extract valid requirement IDs from requirements.md
+const validReqIds = requirementsContent.match(/(?:^|\s)(R\d+)(?:\s|$)/gm) || [];
+
+const invalidIds = commitReqIds.filter(id => !validReqIds.includes(id));
+if (invalidIds.length > 0) {
+  console.error(`Invalid requirement IDs in commit: ${invalidIds.join(', ')}`);
+  console.error('Valid IDs:', validReqIds.join(', '));
+  process.exit(1);
+}
+```
+
+**Cross-Reference Validation Hook** (`hooks/validate-references.sh`):
+
+```bash
+#!/bin/bash
+# Check for broken cross-references between documents
+
+echo "Validating cross-references..."
+
+# Check requirements.md references to product.md
+if grep -q "product.md" specs/requirements.md; then
+  if [ ! -f "steering/product.md" ]; then
+    echo "ERROR: requirements.md references missing product.md"
+    exit 1
+  fi
+fi
+
+# Check task references to requirements
+task_req_ids=$(grep -o "R[0-9]\+" specs/tasks.md || true)
+for req_id in $task_req_ids; do
+  if ! grep -q "$req_id" specs/requirements.md; then
+    echo "ERROR: tasks.md references non-existent requirement $req_id"
+    exit 1
+  fi
+done
+
+echo "Cross-references validated successfully"
+```
+
+#### 2. CI/CD Pipeline Integration
+
+**GitHub Actions Workflow** (`.github/workflows/docs-validation.yml`):
+
+```yaml
+name: Documentation Validation
+on: [push, pull_request]
+
+jobs:
+  validate-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Validate Document Structure
+        run: |
+          # Check required files exist
+          required_files=("README.md" "specs/requirements.md" "specs/tasks.md")
+          for file in "${required_files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "ERROR: Required file $file is missing"
+              exit 1
+            fi
+          done
+      
+      - name: Check Cross-References
+        run: ./hooks/validate-references.sh
+      
+      - name: Validate Requirement Coverage
+        run: |
+          # Ensure all requirements have corresponding tasks
+          req_count=$(grep -c "^### R[0-9]" specs/requirements.md || echo "0")
+          task_req_count=$(grep -o "R[0-9]\+" specs/tasks.md | sort -u | wc -l)
+          
+          if [ "$req_count" -gt "$task_req_count" ]; then
+            echo "WARNING: $((req_count - task_req_count)) requirements lack corresponding tasks"
+          fi
+      
+      - name: LLM-Assisted Commit Validation
+        if: github.event_name == 'push'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          # Use LLM to validate commit message matches code changes
+          python scripts/validate-commit-alignment.py \
+            --commit-sha "${{ github.sha }}" \
+            --requirements-file "specs/requirements.md"
+```
+
+**LLM Commit Validation Script** (`scripts/validate-commit-alignment.py`):
+
+```python
+import openai
+import subprocess
+import sys
+import argparse
+
+def get_commit_changes(commit_sha):
+    """Get the diff for a specific commit"""
+    result = subprocess.run(
+        ['git', 'show', '--name-only', commit_sha], 
+        capture_output=True, text=True
+    )
+    return result.stdout
+
+def get_commit_message(commit_sha):
+    """Get commit message"""
+    result = subprocess.run(
+        ['git', 'log', '-1', '--pretty=%B', commit_sha],
+        capture_output=True, text=True
+    )
+    return result.stdout.strip()
+
+def validate_with_llm(commit_msg, changes, requirements):
+    """Use LLM to validate commit alignment"""
+    prompt = f"""
+    Analyze if this commit message aligns with the code changes and references valid requirements:
+    
+    COMMIT MESSAGE:
+    {commit_msg}
+    
+    CODE CHANGES:
+    {changes}
+    
+    REQUIREMENTS DOCUMENT:
+    {requirements[:2000]}...
+    
+    Validate:
+    1. Does the commit message accurately describe the changes?
+    2. Do referenced requirement IDs (R1, R2, etc.) exist in requirements?
+    3. Do the code changes align with the referenced requirements?
+    
+    Respond with: VALID or INVALID followed by explanation.
+    """
+    
+    response = openai.ChatCompletion.create(
+        model="gpt-4",
+        messages=[{"role": "user", "content": prompt}],
+        max_tokens=200
+    )
+    
+    return response.choices[0].message.content
+
+# Script implementation continues...
+```
+
+#### 3. Development Workflow Automation
+
+**Task Status Update Hook** (`hooks/update-task-status.js`):
+
+```javascript
+// Automatically update task status based on commit patterns
+const fs = require('fs');
+const { execSync } = require('child_process');
+
+// Get last commit message
+const commitMsg = execSync('git log -1 --pretty=%B').toString();
+
+// Extract task references (e.g., "Complete T1.2.3")
+const taskPattern = /(?:complete|finish|implement|done)\s+(T[\d.]+)/gi;
+const completedTasks = [...commitMsg.matchAll(taskPattern)];
+
+if (completedTasks.length > 0) {
+  let tasksContent = fs.readFileSync('specs/tasks.md', 'utf8');
+  
+  completedTasks.forEach(([_, taskId]) => {
+    // Mark task as completed
+    tasksContent = tasksContent.replace(
+      new RegExp(`(- \\[ \\] .*${taskId}.*)`, 'g'),
+      (match) => match.replace('[ ]', '[x]')
+    );
+  });
+  
+  fs.writeFileSync('specs/tasks.md', tasksContent);
+  console.log(`Auto-completed tasks: ${completedTasks.map(m => m[1]).join(', ')}`);
+}
+```
 
 ### Integration with Development Tools
 
 **IDE Integration**:
 
-- Syntax highlighting for template placeholders
-- Quick navigation between interconnected documents
-- Validation of requirement ID references
-- Task status indicators in development environment
+- **VS Code Extension**: Create workspace snippets for requirement and task templates
+- **IntelliJ Plugin**: Quick navigation between interconnected documents
+- **Vim Plugin**: Syntax highlighting for template placeholders and cross-references
+- **Task Status Indicators**: Show completion status in file explorer
 
-**CI/CD Integration**:
+**Automated Documentation Generation**:
 
-- Document consistency checks in pull request validation
-- Automated cross-reference verification
-- Task completion validation against commit messages
-- Documentation coverage metrics
+```bash
+# Generate progress dashboard
+python scripts/generate-dashboard.py > PROGRESS.md
+
+# Update cross-reference index
+node scripts/build-reference-index.js
+
+# Validate document consistency
+./scripts/doc-health-check.sh --fix-auto
+```
+
+**CI/CD Integration Examples**:
+
+- **Document Drift Detection**: Compare documentation timestamps with code change frequency
+- **Requirement Traceability**: Generate reports showing requirement-to-implementation mapping
+- **Quality Gates**: Block merges if documentation coverage falls below threshold
+- **Automated Updates**: Update task progress based on merged pull requests
 
 ## Troubleshooting Common Issues
 

@@ -32,6 +32,10 @@
   - **Verification**: [Specific way to verify this task is complete]
   - **Commit Point**: [What should be committed for this task]
   - **Human Checkpoint**: ✋ [What needs human review before proceeding]
+    - **Reviewer**: [Specific person or role, e.g., "Technical Lead" or "@john-doe"]
+    - **SLA**: [Maximum review time, e.g., "2 business days"]
+    - **Criteria**: [Specific items to validate, e.g., "Architecture decisions, security approach, scalability considerations"]
+    - **Escalation**: [What to do if SLA exceeded, e.g., "Contact @team-lead if not reviewed by Friday"]
 
 ### 1.2 [Database/Storage Configuration]
 
@@ -43,6 +47,10 @@
   - **Verification**: [How to verify database is working correctly]
   - **Commit Point**: [Database implementation milestone]
   - **Human Checkpoint**: ✋ [Database design and schema review]
+    - **Reviewer**: [Database architect or senior developer]
+    - **SLA**: [Review timeframe, e.g., "3 business days"]
+    - **Criteria**: [Schema design, performance considerations, security setup]
+    - **Escalation**: [Escalation path for delayed reviews]
 
 ### 1.3 [Authentication/Security for Current Phase]
 
