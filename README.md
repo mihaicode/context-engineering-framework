@@ -33,6 +33,62 @@ cp templates/tasks-template.md specs/tasks.md
 2. **Technical Architecture** (1 hour): Design system architecture and implementation plan
 3. **Implementation Execution** (ongoing): Follow task workflow with human checkpoints
 
+## Quick Demonstration
+
+See the framework's validation system in action:
+
+```bash
+# Set up validation hooks
+./templates/hooks/setup-hooks.sh
+
+# Try making a commit without requirement references
+git add .
+git commit -m "Fix bug"
+# ❌ ERROR: Commit message should contain at least 3 words for clarity
+
+# Make a proper commit with requirement reference
+git commit -m "Fix authentication bug in login flow (R1)"
+# ✅ Commit message validation passed
+# 📝 Validating requirement references...
+# ✅ All validations passed!
+
+# Test document validation
+./validate-docs.sh
+# 🔍 Validating document cross-references...
+# ✅ All links verified and requirements properly referenced
+```
+
+**Key Benefits Demonstrated:**
+
+- **Automatic Validation**: Prevents inconsistent documentation
+- **Clear Feedback**: Actionable error messages guide you to correct issues  
+- **Zero Dependencies**: Works with standard Unix tools
+- **Non-Invasive**: Enhances existing git workflows without disruption
+
+## Framework Versions
+
+The framework now offers multiple approaches to match your project size and workflow:
+
+### Standard Framework
+
+Complete documentation system ideal for complex projects, enterprise applications, and teams with >3 developers. Includes comprehensive templates, detailed checkpointing, and full automation integration.
+
+### Lite Framework  
+
+Simplified templates focusing on essential elements. Perfect for smaller projects, prototypes, and solo developers. Reduces initial overhead while maintaining AI context benefits.
+
+- `templates/*-lite.md` - Streamlined versions without complex management structures
+- Simplified checkpointing without SLA/escalation complexity
+- Essential automation hooks only
+
+### Agile Sprint Framework
+
+Sprint-focused template that combines requirements, design notes, and tasks for single sprint cycles. Ideal for teams using short iterative development cycles.
+
+- `templates/agile-sprint-template.md` - All-in-one sprint planning and execution
+- Documentation debt tracking for main document updates
+- Sprint retrospective and carryover planning integrated
+
 ## Core Benefits
 
 - **Complete Context**: AI agents maintain full project understanding throughout development

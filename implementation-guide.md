@@ -8,18 +8,56 @@
 
 ```bash
 # Create directory structure
-mkdir -p my-project/{specs,steering,hooks,templates}
+mkdir -p my-project/{specs,steering,templates/hooks}
 cd my-project
 
-# Copy templates from this blueprint
+# Copy templates from this blueprint (choose standard or lite versions)
+# For full framework:
 cp templates/README-template.md README.md
 cp templates/product-template.md steering/product.md
 cp templates/requirements-template.md specs/requirements.md
 cp templates/design-template.md specs/design.md
 cp templates/tasks-template.md specs/tasks.md
+
+# For lite framework (recommended for smaller projects):
+cp templates/README-template.md README.md
+cp templates/product-template-lite.md steering/product.md
+cp templates/requirements-template-lite.md specs/requirements.md
+cp templates/tasks-template-lite.md specs/tasks.md
+
+# For agile teams (sprint-based workflow):
+cp templates/README-template.md README.md
+cp templates/agile-sprint-template.md sprints/sprint-1.md
 ```
 
-### 2. Initial Document Creation (15 minutes)
+### 2. Essential Automation Setup (5 minutes) ⭐ **CRITICAL**
+
+**The framework's power is only unlocked with automation. This step is non-negotiable.**
+
+```bash
+# Copy validation hooks (no external dependencies)
+cp templates/hooks/validate-references.sh templates/hooks/
+cp templates/hooks/validate-commit.sh templates/hooks/
+cp templates/hooks/setup-hooks.sh templates/hooks/
+
+# Make scripts executable
+chmod +x templates/hooks/*.sh
+
+# Install hooks (run from project root)
+./templates/hooks/setup-hooks.sh
+
+# Test the setup
+./validate-docs.sh
+```
+
+**Why This Step Is Essential**:
+
+- Prevents documentation drift that kills AI context effectiveness
+- Catches broken cross-references before they compound
+- Enforces requirement traceability in commits
+- Takes 30 seconds to run, saves hours of manual consistency checking
+
+### 3. Initial Document Creation (15 minutes)
 
 **Step 1: Product Strategy** (`steering/product.md`)
 
@@ -42,15 +80,27 @@ cp templates/tasks-template.md specs/tasks.md
 - Verify document structure links work
 - Include success metrics from product.md
 
-### 3. Verification (5 minutes)
+### 4. Verification (5 minutes)
 
-Check that your documents are interconnected:
+Run automated validation to ensure everything is properly set up:
+
+```bash
+# Run comprehensive validation
+./validate-docs.sh
+
+# Test commit validation (optional)
+echo "Test commit message (R1)" | ./templates/hooks/validate-commit.sh
+```
+
+Manual verification checklist:
 
 - [ ] Each document has the interconnectedness notice
-- [ ] Requirements reference product goals
+- [ ] Requirements reference product goals  
 - [ ] README summarizes all other documents
 - [ ] Cross-references between documents work
 - [ ] All requirement IDs are unique and consistent
+- [ ] **Automation hooks are installed and working** ⭐
+- [ ] **Validation scripts run without errors** ⭐
 
 ## Detailed Implementation Process
 
@@ -300,6 +350,238 @@ Check that your documents are interconnected:
 - Validation of requirement-to-task mapping
 - Verification of design-to-implementation alignment
 - Assessment of strategic goal achievement
+
+## Effective Checkpointing
+
+Human checkpoints are critical decision points that prevent costly mistakes and ensure stakeholder alignment. However, poorly managed checkpoints can become development bottlenecks. This section provides guidance on implementing effective checkpoints that maintain development flow while ensuring quality.
+
+### Checkpoint Design Principles
+
+#### 1. Focus on Irreversible Decisions
+
+Checkpoints should target decisions that are expensive to change later:
+
+**Good Checkpoint Triggers**:
+
+- **Architectural Foundations**: Database schema, core technology choices, security architecture
+- **External Dependencies**: Third-party service integrations, API contracts with other teams
+- **User Experience Patterns**: Core interaction models that affect multiple features
+- **Performance Architecture**: Caching strategies, scaling approaches that impact infrastructure
+
+**Poor Checkpoint Triggers**:
+
+- **Implementation Details**: Variable names, code organization, minor algorithm choices
+- **Easily Reversible Decisions**: UI color schemes, copy text, non-critical feature flags
+- **Incremental Progress**: Daily coding progress, routine bug fixes
+
+#### 2. Favor Asynchronous Reviews
+
+Design checkpoints to minimize real-time dependencies:
+
+**Asynchronous Review Patterns**:
+
+```markdown
+**Human Checkpoint**: ✋ Database Schema Review
+- **Type**: Asynchronous Document Review
+- **Materials**: Schema diagram, migration scripts, performance analysis
+- **Review Window**: 48 hours
+- **Decision Method**: Approval via comment, or request changes with specific feedback
+- **Parallel Work**: Frontend mock development can continue during review
+```
+
+**Synchronous Review Patterns** (use sparingly):
+
+```markdown
+**Human Checkpoint**: ✋ User Flow Validation Session
+- **Type**: Interactive Walkthrough
+- **Duration**: 30 minutes maximum
+- **Attendees**: Product manager, UX lead, technical lead
+- **Preparation**: Working demo required, specific questions prepared
+- **Decision**: Go/no-go for user testing phase
+```
+
+#### 3. Checkpoint SLA Management
+
+Establish clear expectations and escalation paths:
+
+**SLA Structure**:
+
+```markdown
+**Human Checkpoint**: ✋ [Checkpoint Name]
+- **Reviewer**: [Specific person with backup]
+- **SLA**: [Time commitment - 2 business days]
+- **Criteria**: [Specific validation items]
+- **Escalation**: [What happens if SLA exceeded]
+- **Preparation**: [What materials reviewer needs]
+- **Dependencies**: [What's blocked waiting for this review]
+```
+
+**Escalation Examples**:
+
+- **2-day SLA exceeded**: Auto-escalate to team lead with notification
+- **1-week SLA exceeded**: Automatic approval with logged concern, or emergency team meeting
+- **Critical path blocking**: Fast-track process with same-day escalation
+
+#### 4. Checkpoint Batching
+
+Group related decisions to minimize interruption:
+
+**Weekly Architecture Review**:
+
+- Batch multiple architectural decisions into single 60-minute session
+- Pre-submit materials 24 hours before meeting
+- Address 3-5 decisions per session with clear agenda
+- Follow-up items assigned with individual SLAs
+
+**Sprint Boundary Reviews**:
+
+- Combine checkpoint approvals with sprint planning
+- Review previous sprint's checkpoint outcomes
+- Approve architecture for upcoming sprint's work
+
+### Common Checkpoint Patterns
+
+#### Technical Architecture Checkpoints
+
+**When**: Before implementing core systems that other components depend on
+
+**Example**:
+
+```markdown
+**Human Checkpoint**: ✋ Authentication Architecture Review
+- **Reviewer**: Security Lead (backup: Technical Architect)
+- **SLA**: 3 business days
+- **Criteria**: 
+  - Security vulnerability assessment complete
+  - Scalability approach validated for expected load
+  - Integration approach compatible with existing systems
+  - Compliance requirements addressed
+- **Escalation**: If >3 days, escalate to Engineering Manager
+- **Preparation**: Architecture diagram, security analysis, integration plan
+- **Dependencies**: User management implementation blocked until approval
+```
+
+#### User Experience Checkpoints
+
+**When**: Before implementing user-facing features that affect multiple workflows
+
+**Example**:
+
+```markdown
+**Human Checkpoint**: ✋ Core User Workflow Validation
+- **Reviewer**: Product Manager + UX Lead
+- **SLA**: 2 business days (async review) or 30-min walkthrough
+- **Criteria**:
+  - User flows support primary use cases from requirements
+  - Accessibility standards met
+  - Mobile responsiveness validated
+  - Performance meets user experience standards
+- **Escalation**: Schedule working session if async review insufficient
+- **Preparation**: Interactive prototype, user flow documentation
+- **Dependencies**: Feature implementation and user testing phase
+```
+
+#### Integration Checkpoints
+
+**When**: Before committing to external service integrations or API contracts
+
+**Example**:
+
+```markdown
+**Human Checkpoint**: ✋ External Integration Approval
+- **Reviewer**: Technical Lead + Operations Lead
+- **SLA**: 5 business days (includes vendor evaluation)
+- **Criteria**:
+  - Vendor stability and support quality validated
+  - Cost analysis and budget approval received
+  - Data privacy and security compliance verified
+  - Fallback strategy defined for service unavailability
+- **Escalation**: Engineering Manager decision if team leads disagree
+- **Preparation**: Vendor evaluation, integration plan, cost analysis
+- **Dependencies**: Integration implementation and testing phases
+```
+
+### Checkpoint Anti-Patterns
+
+#### 1. Checkpoint Creep
+
+**Problem**: Adding checkpoints for minor decisions due to past issues
+
+**Solution**:
+
+- Regular checkpoint audit - remove unnecessary checkpoints quarterly
+- Focus on decision cost/impact ratio
+- Use post-implementation reviews instead of pre-implementation checkpoints for learning
+
+#### 2. Reviewer Bottlenecks
+
+**Problem**: Single person becomes checkpoint bottleneck for entire team
+
+**Solution**:
+
+- Always assign backup reviewers
+- Cross-train team members on checkpoint criteria
+- Use round-robin or domain-specific reviewer assignment
+
+#### 3. Checkpoint Documentation Debt
+
+**Problem**: Checkpoint outcomes not documented, leading to repeated discussions
+
+**Solution**:
+
+```markdown
+**Checkpoint Resolution**: [Date]
+**Decision**: [Approved/Changes Required/Escalated]
+**Key Points**: 
+- [Decision rationale]
+- [Important constraints or assumptions]
+- [Follow-up items with owners]
+**Next Review**: [If applicable]
+```
+
+#### 4. Process Over Progress
+
+**Problem**: Checkpoint process becomes more important than the work itself
+
+**Solution**:
+
+- Time-box all checkpoint activities
+- Measure checkpoint effectiveness by downstream quality, not process compliance
+- Regularly assess if checkpoints are preventing real problems
+
+### Checkpoint Metrics and Improvement
+
+#### Tracking Effectiveness
+
+**Process Metrics**:
+
+- Average checkpoint SLA compliance rate
+- Checkpoint-related development delays
+- Number of checkpoints per project phase
+- Reviewer utilization and availability
+
+**Outcome Metrics**:
+
+- Rework required after checkpoint approval
+- Issues discovered post-checkpoint that should have been caught
+- Stakeholder satisfaction with final outcomes
+- Technical debt related to rushed checkpoint decisions
+
+#### Continuous Improvement
+
+**Monthly Checkpoint Review**:
+
+- Analyze SLA compliance and bottlenecks
+- Review checkpoint outcomes and downstream quality
+- Adjust checkpoint criteria based on lessons learned
+- Update reviewer assignments and backup plans
+
+**Quarterly Checkpoint Audit**:
+
+- Remove checkpoints that don't prevent actual problems
+- Add checkpoints for recurring decision-making gaps
+- Optimize checkpoint batching and scheduling
+- Update escalation procedures based on team growth
 
 ### Phase 4: Advanced Patterns
 
