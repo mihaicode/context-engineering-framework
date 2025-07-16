@@ -544,4 +544,4 @@ The success of context engineering depends on:
 4. **Human Oversight**: Critical decisions require human judgment and approval
 5. **Continuous Improvement**: Process refinement based on project outcomes
 
-Start with the [`implementation-guide.md`](implementation-guide.md) to begin using context engineering in your projects, or explore the example financial dashboard project to see a complete real-world implementation.
+Start with the [`implementation-guide.md`](implementation-guide.md) to begin using context engineering in your projects.

@@ -104,7 +104,6 @@ Sprint-focused template that combines requirements, design notes, and tasks for 
 | [`context-engineering-blueprint.md`](context-engineering-blueprint.md) | Complete framework specification |
 | [`implementation-guide.md`](implementation-guide.md) | Step-by-step implementation process |
 | [`templates/`](templates/) | Ready-to-use document templates |
-| [`example/financial-dashboard/`](example/financial-dashboard/) | Real-world implementation example |
 
 ## Key Principles
 
@@ -121,21 +120,11 @@ Sprint-focused template that combines requirements, design notes, and tasks for 
 
 Every document must include this notice and follow the interconnected documentation principles outlined in the blueprint.
 
-## Example Project
-
-The [`example/financial-dashboard/`](example/financial-dashboard/) demonstrates a complete context engineering implementation:
-
-- **Demo Credentials**: username `demo`, password `demo123`
-- **Full Specification System**: Product strategy, requirements, design, and tasks
-- **Phased Approach**: Demo implementation with clear production upgrade path
-- **Validation**: Real-world patterns proven through successful development
-
 ## Next Steps
 
 1. **Start Here**: Read [`context-engineering-blueprint.md`](context-engineering-blueprint.md) for complete understanding
 2. **Apply Process**: Follow [`implementation-guide.md`](implementation-guide.md) step-by-step
 3. **Use Templates**: Copy and customize from [`templates/`](templates/) directory
-4. **Learn from Example**: Study [`example/financial-dashboard/`](example/financial-dashboard/) implementation
 
 ---
 
